@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://bj3ah6fk0h1rj"]
+
+[ext_resource type="Script" uid="uid://d13c2lpxmijyo" path="res://Scripts/melee.gd" id="1_fov78"]
+[ext_resource type="PackedScene" uid="uid://odosomtxqxxf" path="res://Scenes/MeleeScene/player.tscn" id="2_w3pi5"]
+[ext_resource type="Texture2D" uid="uid://dp7hhhhdiwhlt" path="res://oak_woods_v1.0/background/background_layer_2.png" id="3_x5xs1"]
+[ext_resource type="Texture2D" uid="uid://dracgrp3q3jtc" path="res://icon.svg" id="4_jg1gs"]
+[ext_resource type="PackedScene" uid="uid://l0ewykeftohi" path="res://Scenes/MeleeScene/godot_mob.tscn" id="5_ukkyn"]
+[ext_resource type="PackedScene" uid="uid://7t3ndjem7b3x" path="res://Scenes/MeleeScene/slime.tscn" id="6_vopct"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_21r13"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21r13"]
+size = Vector2(124, 130.00009)
+
+[node name="Melee" type="Node2D"]
+script = ExtResource("1_fov78")
+
+[node name="Player" parent="." instance=ExtResource("2_w3pi5")]
+position = Vector2(146, 141)
+
+[node name="s" type="StaticBody2D" parent="."]
+position = Vector2(1, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="s"]
+position = Vector2(143, 278)
+shape = SubResource("WorldBoundaryShape2D_21r13")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(762, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(381.99997, 150)
+scale = Vector2(2.3875, 2.3722222)
+texture = ExtResource("3_x5xs1")
+
+[node name="Node" type="Node" parent="."]
+
+[node name="box" type="StaticBody2D" parent="Node"]
+position = Vector2(264, 238)
+scale = Vector2(0.6, 0.6)
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Node/box"]
+texture = ExtResource("4_jg1gs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node/box"]
+position = Vector2(0, 4.9999695)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_21r13")
+
+[node name="GodotMob" parent="." instance=ExtResource("5_ukkyn")]
+position = Vector2(1704, 261)
+scale = Vector2(0.4, 0.4)
+
+[node name="Slime" parent="." instance=ExtResource("6_vopct")]
+position = Vector2(453, 247)

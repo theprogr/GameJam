@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://c15bj1l20j0m3"]
+
+[ext_resource type="Script" uid="uid://cqdk2aplw180j" path="res://Scripts/dialog_ui.gd" id="1_lsk2a"]
+
+[node name="DialogUI" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_lsk2a")
+
+[node name="Window" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Portrait" type="TextureRect" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextLabel" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -69.0
+offset_right = 20.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
